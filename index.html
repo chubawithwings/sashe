@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Валентинка для Саши</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Monoton&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Загрузочный экран -->
+    <div id="loading-screen" class="screen active">
+        <div class="loading-container">
+            <div class="minecraft-loading">
+                <div class="loading-bar">
+                    <div class="loading-progress" id="loading-progress"></div>
+                </div>
+                <div class="loading-text" id="loading-text">Загрузка текстур...</div>
+                <div class="loading-pixels">
+                    <div class="pixel"></div>
+                    <div class="pixel"></div>
+                    <div class="pixel"></div>
+                    <div class="pixel"></div>
+                    <div class="pixel"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Главное меню -->
+    <div id="menu-screen" class="screen">
+        <div class="minecraft-menu">
+            <div class="menu-title">
+                <h1><i class="fas fa-heart"></i> VALENCRAFT <i class="fas fa-heart"></i></h1>
+                <div class="title-sub">Для Саши</div>
+            </div>
+            
+            <div class="menu-options">
+                <div class="menu-option" id="start-game">
+                    <div class="option-icon"><i class="fas fa-play"></i></div>
+                    <div class="option-text">Начать игру</div>
+                </div>
+                
+                <div class="menu-option" id="how-to-play">
+                    <div class="option-icon"><i class="fas fa-book"></i></div>
+                    <div class="option-text">Как играть</div>
+                </div>
+                
+                <div class="menu-option" id="about-game">
+                    <div class="option-icon"><i class="fas fa-heart"></i></div>
+                    <div class="option-text">О подарке</div>
+                </div>
+            </div>
+            
+            <div class="menu-footer">
+                <div class="crafted-by">
+                    <i class="fas fa-craft"></i> Создано с любовью
+                </div>
+                <div class="valentine-date">14 февраля 2026 </div>
+            </div>
+        </div>
+        
+        <!-- Бегущий Саша в меню -->
+        <div class="menu-character" id="menu-sasha">
+            <div class="character-sprite"></div>
+        </div>
+    </div>
+
+    <!-- Экран правил -->
+    <div id="rules-screen" class="screen">
+        <div class="minecraft-window">
+            <div class="window-title">
+                <i class="fas fa-book"></i> Как играть
+                <div class="window-close" id="close-rules"><i class="fas fa-times"></i></div>
+            </div>
+            
+            <div class="window-content">
+                <div class="rules-grid">
+                    <div class="rule-item">
+                        <div class="rule-icon"><i class="fas fa-arrow-up"></i></div>
+                        <div class="rule-text">
+                            <h3>ПРЫЖОК</h3>
+                            <p>Нажми ПРОБЕЛ или СТРЕЛКУ ВВЕРХ чтобы прыгнуть через блоки</p>
+                        </div>
+                    </div>
+                    
+                    
+                    <div class="rule-item">
+                        <div class="rule-icon"><i class="fas fa-flower"></i></div>
+                        <div class="rule-text">
+                            <h3>СБОР ЦВЕТОВ</h3>
+                            <p>Собери 5 красных маков для своей валентинки</p>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-icon"><i class="fas fa-cube"></i></div>
+                        <div class="rule-text">
+                            <h3>ПРЕПЯТСТВИЯ</h3>
+                            <p>Избегай блоков земли и камня</p>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-icon"><i class="fas fa-heart"></i></div>
+                        <div class="rule-text">
+                            <h3>ЖИЗНИ</h3>
+                            <p>У тебя 3 жизни. Не потеряй их все!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-icon"><i class="fas fa-star"></i></div>
+                        <div class="rule-text">
+                            <h3>ЦЕЛЬ ИГРЫ</h3>
+                            <p>Собери все цветы и найди свою валентинку!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="control-diagram">
+                    <div class="key key-up">↑</div>
+                    <div class="key key-space">ПРОБЕЛ</div>
+                </div>
+            </div>
+            
+            <div class="window-footer">
+                <button class="inecraft-btn" id="start-from-rules">
+                    <i class="fas fa-play"></i> Начать игру
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран игры -->
+    <div id="game-screen" class="screen">
+        <!-- Игровой UI -->
+        <div class="game-ui">
+            <div class="ui-left">
+                <div class="ui-item hearts">
+                    <span class="ui-icon"><i class="fas fa-heart"></i></span>
+                    <span class="ui-value" id="lives">3</span>
+                </div>
+                <div class="ui-item flowers">
+                    <span class="ui-icon"><i class="fas fa-flower"></i></span>
+                    <span class="ui-value" id="flowers">0/5</span>
+                </div>
+            </div>
+            
+            <div class="ui-center">
+                <div class="score-display">
+                    <span class="score-icon"><i class="fas fa-star"></i></span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+            </div>
+            
+            <div class="ui-right">
+                <div class="ui-item time">
+                    <span class="ui-icon"><i class="fas fa-clock"></i></span>
+                    <span class="ui-value" id="time">00:00</span>
+                </div>
+                <button class="ui-btn" id="pause-btn">
+                    <i class="fas fa-pause"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Игровой холст -->
+        <div class="game-container">
+            <canvas id="game-canvas"></canvas>
+            
+            <!-- Эффекты поверх игры -->
+            <div class="game-overlay">
+                <div class="combo-display" id="combo-display"></div>
+                <div class="flower-popup" id="flower-popup"></div>
+            </div>
+        </div>
+        
+        <!-- Подсказки управления -->
+        <div class="controls-hint">
+            <div class="hint-item">
+                <span class="key-hint">ПРОБЕЛ</span>
+                <span class="action-hint">Прыжок</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Пауза -->
+    <div id="pause-screen" class="screen">
+        <div class="pause-menu">
+            <h2><i class="fas fa-pause"></i> ПАУЗА</h2>
+            <div class="pause-stats">
+                <div class="stat">
+                    <span class="stat-label">Цветы:</span>
+                    <span class="stat-value" id="pause-flowers">0/5</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Счёт:</span>
+                    <span class="stat-value" id="pause-score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Время:</span>
+                    <span class="stat-value" id="pause-time">00:00</span>
+                </div>
+            </div>
+            
+            <div class="pause-options">
+                <button class="pause-btn" id="resume-btn">
+                    <i class="fas fa-play"></i> Продолжить
+                </button>
+                <button class="pause-btn" id="restart-btn">
+                    <i class="fas fa-redo"></i> Начать заново
+                </button>
+                <button class="pause-btn" id="menu-btn">
+                    <i class="fas fa-home"></i> В меню
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН ВСТРЕЧИ -->
+<div id="meet-screen" class="screen">
+    <!-- 1. ФОН - ваша картинка mine.png (уже в CSS) -->
+    
+    <!-- 2. ПЛАВАЮЩИЕ СЕРДЕЧКИ ПОВЕРХ ФОНА -->
+    <div class="meet-hearts">
+        <div class="heart">❤️</div>
+        <div class="heart">💖</div>
+        <div class="heart">💕</div>
+        <div class="heart">💗</div>
+        <div class="heart">💓</div>
+    </div>
+    
+    <!-- 3. КОНТЕЙНЕР С ПЕРСОНАЖАМИ И ДИАЛОГОМ (ПОВЕРХ ФОНА) -->
+    <div class="meet-content">
+        <!-- СЦЕНА С ПЕРСОНАЖАМИ -->
+        <div class="meet-scene">
+            <!-- Саша -->
+            <div class="character-wrapper">
+                <div class="character-card">
+                    <div class="character-head">
+                        <img src="faces/sasha.png" alt="Саша" id="sasha-face" class="face-img">
+                    </div>
+                    <div class="character-name-tag">Саша</div>
+                    <div class="character-flowers">
+                        <span class="flower-text">"Букетик вот"</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Сердечко между персонажами -->
+            <div class="heart-between">
+                <div class="heart-pulse">❤️</div>
+                <div class="heart-line"></div>
+            </div>
+            
+            <!-- Ты -->
+            <div class="character-wrapper you-wrapper">
+                <div class="character-card">
+                    <div class="character-head">
+                        <img src="faces/you.png" alt="Ты" id="you-face" class="face-img">
+                    </div>
+                    <div class="character-name-tag" id="your-name">[Твоё имя]</div>
+                    <div class="character-waiting">
+                        <span class="waiting-text">"Это все мне?"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ДИАЛОГОВОЕ ОКНО -->
+        <div class="meet-dialog">
+            <div class="dialog-bubble">
+                <div class="dialog-avatar">
+                    <img src="faces/you.png" alt="Ты" class="avatar-img">
+                </div>
+                <div class="dialog-message">
+                    <span class="message-speaker">Алина:</span>
+                    <p class="message-text" id="dialog-text">
+                        Спасибо за цветочки, Сашик!! Будешь ли ты моей валентинкой?
+                    </p>
+                </div>
+            </div>
+            
+            <!-- КНОПКИ ОТВЕТА -->
+            <div class="dialog-buttons" id="dialog-options">
+                <button class="dialog-btn btn-yes" id="option-yes">
+                    <span class="btn-emoji"></span>
+                    <span class="btn-text">Конечно!!</span>
+                </button>
+                
+                <button class="dialog-btn btn-no" id="option-no">
+                    <span class="btn-emoji"></span>
+                    <span class="btn-text">Нет</span>
+                </button>
+            </div>
+            
+            <!-- ПОДСКАЗКА -->
+            <div class="dialog-hint" id="dialogue-hint">
+                Подумай хорошенько... 
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Экран ДА -->
+    <div id="yes-screen" class="screen">
+        <div class="celebration-container">
+            <!-- Фейерверк (теперь мягкий) -->
+            <div class="fireworks-container" id="fireworks-container">
+                <div class="firework"></div>
+                <div class="firework"></div>
+                <div class="firework"></div>
+            </div>
+            
+            <!-- Заголовок -->
+            <div class="celebration-title">
+                <h1><i class="fas fa-heart"></i> УРА! ТЫ СКАЗАЛ ДА! <i class="fas fa-heart"></i></h1>
+                <p class="celebration-subtitle">Моя самая большая мечта сбылась! ❤️</p>
+            </div>
+            
+            <!-- Письмо с фотоальбомом -->
+        <div class="love-letter-with-photos">
+            <div class="letter-photo-combo">
+                <!-- Левая колонка - письмо -->
+                <div class="letter-column">
+                    <div class="letter-header">
+                        <h3><i class="fas fa-envelope-open-text"></i> Письмо </h3>
+                        <div class="letter-date">14 февраля 2026</div>
+                    </div>
+                    
+                    <div class="letter-content" id="letter-content">
+                        <!-- Текст письма загрузится через JS -->
+                    </div>
+                    
+                    <div class="letter-signature">
+                        <div class="signature-line"></div>
+                        <div class="signature-name" id="signature-name">Всегда твоя, Алина</div>
+                    </div>
+                </div>
+                
+                <!-- Правая колонка - фото -->
+                <div class="photos-column">
+                    <h3><i class="fas fa-heart"></i> Это мы мили котики</h3>
+                    <div class="love-photos-grid" id="love-photos-grid">
+                        <!-- Фотографии появятся здесь -->
+                    </div>
+                    <div class="photos-note">
+                        <i class="fas fa-heart"></i> Надеюсь совместных моментов с каждым годом будет все больше
+                    </div>
+                </div>
+            </div>
+        </div>
+            
+            <!-- Кнопки -->
+            <div class="celebration-buttons">
+                <button class="celebration-btn" id="play-again-btn">
+                    <i class="fas fa-redo"></i> Играть снова
+                </button>
+                <button class="celebration-btn" id="music-toggle">
+                    <i class="fas fa-music"></i> Включить музыку
+                </button>
+                <button class="celebration-btn" id="menu-from-yes">
+                    <i class="fas fa-home"></i> В главное меню
+                </button>
+            </div>
+            
+            <!-- Плавающие сердечки -->
+            <div class="floating-hearts">
+                <div class="heart">❤️</div>
+                <div class="heart">💖</div>
+                <div class="heart">💕</div>
+                <div class="heart">💗</div>
+                <div class="heart">💓</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Аудио элементы -->
+    <audio id="bg-music-fon" loop>
+        <source src="fon.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="bg-music-play" loop>
+        <source src="play.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="game.js"></script>
+</body>
+</html>

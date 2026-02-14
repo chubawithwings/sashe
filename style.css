@@ -1,0 +1,1578 @@
+/* ===== ОСНОВНЫЕ СТИЛИ ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    image-rendering: pixelated;
+}
+
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 10;
+}
+
+.screen.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== ЗАГРУЗОЧНЫЙ ЭКРАН ===== */
+#loading-screen {
+    background: linear-gradient(135deg, #0f3460, #1a1a2e);
+}
+
+.loading-container {
+    text-align: center;
+    max-width: 600px;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 8px solid;
+    border-image: linear-gradient(45deg, #ff6b6b, #4ecdc4) 1;
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(255, 107, 107, 0.3);
+}
+
+.minecraft-loading {
+    padding: 30px;
+}
+
+.loading-bar {
+    width: 100%;
+    height: 40px;
+    background: #333;
+    border: 4px solid #555;
+    border-radius: 5px;
+    margin: 30px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+.loading-progress:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.3) 50%, 
+        transparent 100%);
+    animation: shine 2s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.loading-text {
+    font-size: 18px;
+    margin: 20px 0;
+    color: #4ecdc4;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.loading-pixels {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.pixel {
+    width: 20px;
+    height: 20px;
+    background: #ff6b6b;
+    animation: pixelPulse 1s infinite;
+    border-radius: 3px;
+}
+
+.pixel:nth-child(2) { animation-delay: 0.2s; background: #4ecdc4; }
+.pixel:nth-child(3) { animation-delay: 0.4s; background: #ffe66d; }
+.pixel:nth-child(4) { animation-delay: 0.6s; background: #ff6b6b; }
+.pixel:nth-child(5) { animation-delay: 0.8s; background: #4ecdc4; }
+
+@keyframes pixelPulse {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(-10px); opacity: 0.5; }
+}
+
+/* ===== ГЛАВНОЕ МЕНЮ ===== */
+.minecraft-menu {
+    background: rgba(0, 0, 0, 0.85);
+    border: 12px solid;
+    border-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16" fill="%238B4513"/><rect x="0" y="0" width="1" height="1" fill="%23fff"/><rect x="15" y="15" width="1" height="1" fill="%23000"/></svg>') 12 stretch;
+    padding: 40px;
+    max-width: 800px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.menu-title {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 4px solid #ff6b6b;
+}
+
+.menu-title h1 {
+    font-size: 2.5rem;
+    color: #ffe66d;
+    text-shadow: 
+        3px 3px 0 #000,
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000;
+    margin-bottom: 10px;
+}
+
+.title-sub {
+    font-size: 1.2rem;
+    color: #ff6b6b;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.menu-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.menu-option {
+    background: #333;
+    border: 4px solid #555;
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-option:hover {
+    background: #444;
+    border-color: #ff6b6b;
+    transform: translateX(10px);
+}
+
+.menu-option:active {
+    transform: translateX(10px) scale(0.98);
+}
+
+.option-icon {
+    font-size: 24px;
+    color: #ffe66d;
+    width: 40px;
+    text-align: center;
+}
+
+.option-text {
+    font-size: 18px;
+    color: white;
+    flex: 1;
+    text-align: left;
+}
+
+.menu-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #555;
+    color: #4ecdc4;
+    font-size: 14px;
+}
+
+.crafted-by {
+    margin-bottom: 10px;
+}
+
+.valentine-date {
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+/* Бегущий Саша в меню */
+.menu-character {
+    position: absolute;
+    bottom: 50px;
+    left: 50px;
+    width: 100px;
+    height: 150px;
+    z-index: 1;
+}
+
+.character-sprite {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #4A90E2, #2C5282);
+    border: 4px solid #1a365d;
+    border-radius: 10px;
+    position: relative;
+    animation: run 3s infinite linear;
+}
+
+@keyframes run {
+    0% { transform: translateX(-100px) rotateY(0deg); }
+    49% { transform: translateX(calc(100vw - 200px)) rotateY(0deg); }
+    50% { transform: translateX(calc(100vw - 200px)) rotateY(180deg); }
+    99% { transform: translateX(-100px) rotateY(180deg); }
+    100% { transform: translateX(-100px) rotateY(0deg); }
+}
+
+/* ===== ЭКРАН ПРАВИЛ ===== */
+.minecraft-window {
+    background: #8b8b8b;
+    border: 8px solid;
+    border-color: #373737 #fff #fff #373737;
+    padding: 2px;
+    max-width: 900px;
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.window-title {
+    background: #5555ff;
+    color: white;
+    padding: 15px;
+    font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #373737;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.window-close {
+    cursor: pointer;
+    font-size: 24px;
+    color: white;
+    transition: transform 0.2s;
+}
+
+.window-close:hover {
+    transform: scale(1.2);
+    color: #ff6b6b;
+}
+
+.window-content {
+    background: #c6c6c6;
+    padding: 20px;
+    border: 4px solid;
+    border-color: #fff #8b8b8b #8b8b8b #fff;
+    margin: 2px;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.rule-item {
+    background: #8b8b8b;
+    border: 4px solid;
+    border-color: #373737 #fff #fff #373737;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 100px;
+}
+
+.rule-icon {
+    font-size: 30px;
+    color: #5555ff;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #c6c6c6;
+    border: 3px solid #555;
+}
+
+.rule-text h3 {
+    color: #5555ff;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.rule-text p {
+    color: #000;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.control-diagram {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0;
+    padding: 20px;
+    background: #8b8b8b;
+    border: 4px solid #555;
+}
+
+.key {
+    width: 80px;
+    height: 80px;
+    background: #333;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    border: 4px solid #555;
+    border-radius: 10px;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.key-space {
+    width: 200px;
+    font-size: 16px;
+}
+
+.window-footer {
+    padding: 20px;
+    background: #8b8b8b;
+    border: 4px solid;
+    border-color: #373737 #fff #fff #373737;
+    text-align: center;
+}
+
+.minecraft-btn {
+    background: #8b8b8b;
+    border: 4px solid;
+    border-color: #373737 #fff #fff #373737;
+    color: white;
+    padding: 15px 40px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.minecraft-btn:hover {
+    background: #9b9b9b;
+    border-color: #fff #373737 #373737 #fff;
+    transform: translate(-2px, -2px);
+}
+
+.minecraft-btn:active {
+    transform: translate(0, 0);
+    border-color: #373737 #fff #fff #373737;
+}
+
+/* ===== ИГРОВОЙ ЭКРАН ===== */
+#game-screen {
+    flex-direction: column;
+    background: linear-gradient(to bottom, #0f3460, #1a1a2e);
+}
+
+.game-ui {
+    width: 100%;
+    padding: 15px 30px;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #ff6b6b;
+    z-index: 100;
+}
+
+.ui-left, .ui-right {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.ui-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.ui-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    color: white;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.ui-icon {
+    color: #ff6b6b;
+    font-size: 24px;
+}
+
+.hearts .ui-icon { color: #ff6b6b; }
+.flowers .ui-icon { color: #4ecdc4; }
+.time .ui-icon { color: #ffe66d; }
+
+.score-display {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 30px;
+    border: 4px solid #5555ff;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.score-icon {
+    color: #ffe66d;
+    font-size: 24px;
+}
+
+.score-value {
+    font-size: 24px;
+    color: white;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.ui-btn {
+    background: #5555ff;
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ui-btn:hover {
+    background: #6b6bff;
+    transform: scale(1.1);
+}
+
+.game-container {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+#game-canvas {
+    background: linear-gradient(to bottom, #87CEEB 0%, #0f3460 100%);
+    display: block;
+    border: 8px solid #555;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    max-width: 1000px;
+    width: 95%;
+    height: 70vh;
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.combo-display, .flower-popup {
+    position: absolute;
+    font-size: 30px;
+    color: #ffe66d;
+    text-shadow: 3px 3px 0 #000;
+    opacity: 0;
+    animation: floatUp 1s ease-out;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-50px); opacity: 0; }
+}
+
+.controls-hint {
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    border-top: 4px solid #555;
+}
+
+.hint-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    font-size: 14px;
+}
+
+.key-hint {
+    background: #333;
+    padding: 8px 15px;
+    border: 3px solid #555;
+    border-radius: 5px;
+    min-width: 100px;
+    text-align: center;
+    color: #ffe66d;
+}
+
+.action-hint {
+    color: #4ecdc4;
+}
+
+/* ===== ЭКРАН ПАУЗЫ ===== */
+#pause-screen {
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+}
+
+.pause-menu {
+    background: #8b8b8b;
+    border: 12px solid;
+    border-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16" fill="%235555ff"/><rect x="0" y="0" width="1" height="1" fill="%23fff"/><rect x="15" y="15" width="1" height="1" fill="%23000"/></svg>') 12 stretch;
+    padding: 40px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+.pause-menu h2 {
+    color: #ffe66d;
+    margin-bottom: 30px;
+    font-size: 28px;
+    text-shadow: 3px 3px 0 #000;
+}
+
+.pause-stats {
+    background: #c6c6c6;
+    border: 6px solid #555;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 2px solid #8b8b8b;
+}
+
+.stat:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    color: #5555ff;
+    font-size: 16px;
+}
+
+.stat-value {
+    color: #000;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.pause-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.pause-btn {
+    background: #8b8b8b;
+    border: 4px solid;
+    border-color: #373737 #fff #fff #373737;
+    color: white;
+    padding: 20px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.pause-btn:hover {
+    background: #9b9b9b;
+    border-color: #fff #373737 #373737 #fff;
+    transform: translate(-2px, -2px);
+}
+
+.pause-btn:active {
+    transform: translate(0, 0);
+    border-color: #373737 #fff #fff #373737;
+}
+
+/* ===== ЭКРАН ВСТРЕЧИ С ФОНОМ mine.png ===== */
+#meet-screen {
+    /* ФОН - ВАША КАРТИНКА */
+    background-image: url('mine.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    
+    /* Затемнение для читаемости */
+    position: relative;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 40px 20px !important;
+}
+
+/* Затемняющий слой */
+#meet-screen::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4); /* 40% затемнение */
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ===== ПЛАВАЮЩИЕ СЕРДЕЧКИ ПОВЕРХ ФОНА ===== */
+.meet-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.meet-hearts .heart {
+    position: absolute;
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.6);
+    text-shadow: 0 0 10px rgba(255, 107, 139, 0.5);
+    animation: floatHeart 15s infinite linear;
+}
+
+.meet-hearts .heart:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 14s; }
+.meet-hearts .heart:nth-child(2) { left: 25%; animation-delay: 2s; animation-duration: 16s; }
+.meet-hearts .heart:nth-child(3) { left: 45%; animation-delay: 5s; animation-duration: 18s; }
+.meet-hearts .heart:nth-child(4) { left: 65%; animation-delay: 3s; animation-duration: 15s; }
+.meet-hearts .heart:nth-child(5) { left: 85%; animation-delay: 7s; animation-duration: 20s; }
+
+@keyframes floatHeart {
+    0% {
+        top: -10%;
+        transform: rotate(0deg) scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        top: 110%;
+        transform: rotate(360deg) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* ===== КОНТЕЙНЕР С КОНТЕНТОМ ===== */
+.meet-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 80px auto 40px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.274);
+    
+    border-radius: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.193);
+    box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.3),
+        0 0 0 2px rgba(255, 107, 139, 0.3);
+}
+
+/* ===== СЦЕНА С ПЕРСОНАЖАМИ ===== */
+.meet-scene {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+}
+
+/* Карточка персонажа */
+.character-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.character-card {
+    background: white;
+    border-radius: 25px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    border: 4px solid #ff6b8b;
+    min-width: 220px;
+}
+
+/* Голова персонажа */
+.character-head {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 15px;
+    border: 5px solid #4A90E2;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.you-wrapper .character-head {
+    border-color: #ff6b8b;
+}
+
+.character-head img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Имя персонажа */
+.character-name-tag {
+    background: linear-gradient(45deg, #4A90E2, #2C5282);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    display: inline-block;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.you-wrapper .character-name-tag {
+    background: linear-gradient(45deg, #ff6b8b, #ff4757);
+}
+
+/* Статус персонажа */
+.character-flowers, .character-waiting {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 50px;
+    border: 2px solid #4CAF50;
+}
+
+.character-waiting {
+    background: rgba(255, 107, 139, 0.1);
+    border-color: #ff6b8b;
+}
+
+.flower-emoji, .waiting-emoji {
+    font-size: 20px;
+}
+
+.flower-text, .waiting-text {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Сердечко между персонажами */
+.heart-between {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.heart-pulse {
+    font-size: 50px;
+    animation: heartbeat 1.2s infinite;
+    color: #ff6b8b;
+    text-shadow: 0 0 30px rgba(255, 107, 139, 0.8);
+}
+
+.heart-line {
+    width: 4px;
+    height: 80px;
+    background: #ff6b8b;
+    border-radius: 2px;
+    opacity: 0.7;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ===== ДИАЛОГОВОЕ ОКНО ===== */
+.meet-dialog {
+    background: white;
+    border-radius: 30px;
+    padding: 30px;
+    border: 4px solid #ff6b8b;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* Пузырек диалога */
+.dialog-bubble {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 25px;
+    border-left: 8px solid #ff6b8b;
+}
+
+.dialog-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #ff6b8b;
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dialog-message {
+    flex: 1;
+}
+
+.message-speaker {
+    color: #ff6b8b;
+    font-weight: bold;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.message-text {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+    margin: 0;
+}
+
+/* Кнопки диалога */
+.dialog-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px 0 20px;
+    flex-wrap: wrap;
+}
+
+.dialog-btn {
+    padding: 18px 35px;
+    border: none;
+    border-radius: 60px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-width: 250px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.btn-yes {
+    background: #4caf6d;
+    color: white;
+    border: 3px solid #388E3C;
+}
+
+.btn-no {
+    background: #d32f2f;
+    color: white;
+    border: 3px solid #8c2018;
+}
+
+.dialog-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.btn-emoji {
+    font-size: 24px;
+}
+
+.btn-text {
+    font-size: 14px;
+}
+
+/* Подсказка */
+.dialog-hint {
+    text-align: center;
+    color: #ff6b8b;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    min-height: 30px;
+    padding: 10px;
+    background: rgba(255, 107, 139, 0.1);
+    border-radius: 50px;
+    animation: hintPulse 2s infinite;
+}
+
+@keyframes hintPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 992px) {
+    .meet-scene {
+        flex-direction: column;
+    }
+    
+    .heart-between {
+        margin: 20px 0;
+    }
+    
+    .heart-line {
+        width: 80px;
+        height: 4px;
+    }
+}
+
+@media (max-width: 768px) {
+    .meet-content {
+        margin-top: 60px;
+        padding: 20px;
+    }
+    
+    .character-card {
+        min-width: auto;
+        padding: 20px;
+    }
+    
+    .character-head {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .dialog-bubble {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .dialog-btn {
+        min-width: 100%;
+    }
+}
+
+/* ===== ЭКРАН ДА ===== */
+#yes-screen {
+    /* ФОН - ваша картинка mine2.png */
+    background-image: url('mine2.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    
+    overflow-y: auto;
+    padding: 20px;
+}
+
+/* Затемнение для читаемости */
+#yes-screen::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* 50% затемнение */
+    z-index: 1;
+    pointer-events: none;
+}
+
+.celebration-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.fireworks-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.firework {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 215, 0, 0.8);
+    border-radius: 50%;
+    animation: explode 3s forwards;
+    box-shadow: 0 0 20px gold;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+    }
+    50% {
+        opacity: 0.8;
+        box-shadow: 0 0 50px 20px rgba(255, 215, 0, 0.5);
+    }
+    100% {
+        transform: scale(20);
+        opacity: 0;
+        box-shadow: 0 0 80px 40px rgba(255, 215, 0, 0);
+    }
+}
+
+.celebration-title {
+    text-align: center;
+    margin: 40px 0;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.celebration-title h1 {
+    font-size: 2.8rem;
+    color: #ff6b6b;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.celebration-subtitle {
+    font-size: 1.5rem;
+    color: #5555ff;
+    font-weight: bold;
+}
+
+.photo-album {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin: 30px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.photo-album h2 {
+    color: #ff6b6b;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    text-align: center;
+}
+
+.photos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.photos-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border: 8px solid #8b8b8b;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.photos-grid img:hover {
+    transform: scale(1.05);
+}
+
+.love-letter {
+    background: #fff9e6;
+    padding: 40px;
+    border-radius: 20px;
+    margin: 30px 0;
+    border: 8px solid #8B4513;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #ff6b6b;
+}
+
+.letter-header h3 {
+    color: #8B4513;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.letter-date {
+    color: #666;
+    font-size: 1rem;
+}
+
+.letter-content {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.letter-content p {
+    margin-bottom: 20px;
+}
+
+.letter-signature {
+    text-align: right;
+    padding-top: 30px;
+    border-top: 2px dashed #8B4513;
+}
+
+.signature-line {
+    width: 200px;
+    height: 2px;
+    background: #8B4513;
+    margin-left: auto;
+    margin-bottom: 10px;
+}
+
+.signature-name {
+    font-size: 1.5rem;
+    color: #8B4513;
+    font-weight: bold;
+}
+
+.signature-heart {
+    font-size: 2rem;
+    color: #ff6b6b;
+    text-align: right;
+}
+
+.celebration-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+}
+
+.celebration-btn {
+    background: linear-gradient(45deg, #5555ff, #4ecdc4);
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.celebration-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.celebration-btn:active {
+    transform: translateY(0);
+}
+
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-hearts .heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: floatHeart 15s infinite linear;
+    opacity: 0.7;
+}
+
+.heart:nth-child(1) {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+    color: #ff6b6b;
+}
+
+.heart:nth-child(2) {
+    top: 20%;
+    right: 15%;
+    animation-delay: 3s;
+    color: #4ecdc4;
+}
+
+.heart:nth-child(3) {
+    bottom: 30%;
+    left: 20%;
+    animation-delay: 6s;
+    color: #ffe66d;
+}
+
+.heart:nth-child(4) {
+    bottom: 20%;
+    right: 25%;
+    animation-delay: 9s;
+    color: #ff6b6b;
+}
+
+.heart:nth-child(5) {
+    top: 40%;
+    left: 50%;
+    animation-delay: 12s;
+    color: #4ecdc4;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+    .menu-title h1 {
+        font-size: 1.8rem;
+    }
+    
+    .rules-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .characters-container {
+        gap: 50px;
+        margin-bottom: 50px;
+    }
+    
+    .character {
+        width: 80px;
+        height: 180px;
+    }
+    
+    .character-head {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .character-body {
+        width: 60px;
+        height: 80px;
+    }
+    
+    .dialogue-options {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .dialogue-option {
+        width: 200px;
+        height: 60px;
+    }
+    
+    .celebration-title h1 {
+        font-size: 1.8rem;
+    }
+    
+    .photos-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .celebration-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .celebration-btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* ===== ПИСЬМО С ФОТОАЛЬБОМОМ ===== */
+.love-letter-with-photos {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin: 30px 0;
+    border: 8px solid #ff6b8b;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.letter-photo-combo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.letter-column {
+    background: #fff9e6;
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid #ffd166;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #ff6b8b;
+}
+
+.letter-header h3 {
+    color: #ff6b8b;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.letter-date {
+    color: #666;
+    font-size: 1rem;
+    font-style: italic;
+}
+
+.letter-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 30px;
+    flex: 1;
+    overflow-y: auto;
+    max-height: 400px;
+    padding-right: 10px;
+}
+
+.letter-content p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.letter-signature {
+    text-align: right;
+    padding-top: 20px;
+    border-top: 2px dashed #ff6b8b;
+    margin-top: auto;
+}
+
+.signature-line {
+    width: 200px;
+    height: 2px;
+    background: #ff6b8b;
+    margin-left: auto;
+    margin-bottom: 10px;
+}
+
+.signature-name {
+    font-size: 1.3rem;
+    color: #ff6b8b;
+    font-weight: bold;
+}
+
+.signature-heart {
+    font-size: 1.5rem;
+    color: #ff6b8b;
+    text-align: right;
+}
+
+/* Правая колонка с фото */
+.photos-column {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.photos-column h3 {
+    color: #5555ff;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #5555ff;
+}
+
+.love-photos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.love-photos-grid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 5px solid white;
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.2),
+        inset 0 0 0 3px #ff6b8b;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.love-photos-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 12px 30px rgba(0, 0, 0, 0.3),
+        inset 0 0 0 3px #ff6b8b;
+}
+
+.photos-note {
+    background: linear-gradient(45deg, #ff6b8b, #ff8e53);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.1rem;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(255, 107, 139, 0.4);
+}
+
+.photos-note i {
+    margin-right: 10px;
+    color: #ffe66d;
+}
+
+/* Адаптивность для письма с фото */
+@media (max-width: 900px) {
+    .letter-photo-combo {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .love-photos-grid img {
+        height: 150px;
+    }
+}
+
+@media (max-width: 600px) {
+    .love-photos-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .love-photos-grid img {
+        height: 200px;
+    }
+    
+    .letter-content {
+        font-size: 1rem;
+        max-height: 300px;
+    }
+}
+
+/* ===== МЯГКИЕ ФЕЙЕРВЕРКИ (БЕЗ МОРГАНИЯ) ===== */
+.fireworks-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 3;
+    overflow: hidden;
+}
+
+.firework-particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: gold;
+    border-radius: 50%;
+    box-shadow: 0 0 15px gold;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    will-change: left, top, width, height, background, box-shadow;
+    transition: none; /* Убираем transition для плавности */
+}
+
+/* Убираем старые стили firework */
+.firework {
+    display: none;
+}
